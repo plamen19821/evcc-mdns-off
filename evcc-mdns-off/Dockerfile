@@ -1,11 +1,11 @@
-﻿FROM --platform=$BUILDPLATFORM node:26-alpine AS node
+FROM --platform=$BUILDPLATFORM node:26-alpine AS node
 
 RUN apk update && apk add --no-cache git make curl bash \
     && curl -fsSL https://vite.plus | bash
 
 ENV PATH="/root/.vite-plus/bin:/root/.local/share/vite-plus/bin:${PATH}"
 
-ARG EVCC_VERSION=0.315.0
+ARG EVCC_VERSION=0.316.0
 
 WORKDIR /build
 

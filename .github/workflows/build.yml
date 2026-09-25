@@ -1,4 +1,4 @@
-﻿name: Build EVCC mDNS OFF
+name: Build EVCC mDNS OFF
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       evcc_version:
         description: "EVCC Version"
         required: true
-        default: "0.315.0"
+        default: "0.316.0"
 
 env:
   REGISTRY: ghcr.io
@@ -33,7 +33,7 @@ jobs:
           if [ -n "${{ inputs.evcc_version }}" ]; then
             VERSION="${{ inputs.evcc_version }}"
           else
-            VERSION="0.315.0"
+            VERSION="0.316.0"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Building EVCC $VERSION"

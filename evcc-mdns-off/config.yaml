@@ -1,6 +1,6 @@
 ---
 name: evcc mDNS OFF
-version: 0.315.0
+version: 0.316.0
 slug: evcc-mdns-off
 description: EV Charge Controller!
 url: https://github.com/evcc-io/evcc
