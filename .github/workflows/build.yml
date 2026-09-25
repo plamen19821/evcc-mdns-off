@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       packages: write
 
     steps:
@@ -37,6 +37,37 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Building EVCC $VERSION"
+
+      - name: Update changelog from official EVCC release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          echo "Fetching official EVCC release $VERSION"
+
+          gh api "repos/evcc-io/evcc/releases/tags/$VERSION" \
+            --jq '.body' > /tmp/release_notes.md
+
+          {
+            echo "# EVCC mDNS OFF Changelog"
+            echo
+            echo "## [$VERSION]"
+            echo
+            cat /tmp/release_notes.md
+          } > ./evcc-mdns-off/CHANGELOG.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add ./evcc-mdns-off/CHANGELOG.md
+
+          if git diff --cached --quiet; then
+            echo "Changelog unchanged."
+          else
+            git commit -m "Update changelog for EVCC $VERSION [skip ci]"
+            git push
+          fi
 
       - name: Login to GHCR
         uses: docker/login-action@v3
