@@ -9,7 +9,7 @@ on:
       evcc_version:
         description: "EVCC Version"
         required: true
-        default: "0.316.0"
+        default: "0.319.1"
 
 env:
   REGISTRY: ghcr.io
@@ -33,7 +33,7 @@ jobs:
           if [ -n "${{ inputs.evcc_version }}" ]; then
             VERSION="${{ inputs.evcc_version }}"
           else
-            VERSION="0.316.0"
+            VERSION="$(cat EVCC_VERSION)"
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Building EVCC $VERSION"
