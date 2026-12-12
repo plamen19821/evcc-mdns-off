@@ -1,6 +1,6 @@
 # EVCC mDNS OFF
 
-A Home Assistant add-on based on [EVCC](https://github.com/evcc-io/evcc) 0.319.1 with **mDNS registration disabled**.
+A Home Assistant add-on based on [EVCC](https://github.com/evcc-io/evcc) 0.320.0 with **mDNS registration disabled**.
 
 ## Why?
 
@@ -18,7 +18,7 @@ Disabling EVCC's mDNS registration completely eliminated this additional load.
 
 ## What is changed?
 
-This project intentionally keeps the EVCC 0.319.1 source code and functionality unchanged, with one exception:
+This project intentionally keeps the EVCC 0.320.0 source code and functionality unchanged, with one exception:
 
 ```go
 func configureMDNS(conf globalconfig.Network) error {
@@ -50,7 +50,7 @@ https://github.com/plamen19821/evcc-mdns-off
 
 Then install **EVCC mDNS OFF**.
 
-The add-on is based on EVCC 0.319.1.
+The add-on is based on EVCC 0.320.0.
 
 ## Important
 
@@ -88,7 +88,7 @@ With this version, EVCC does not register its own mDNS service.
 
 This is **not a fork intended to replace EVCC**.
 
-It is a minimal modification of EVCC 0.319.1 for a specific use case.
+It is a minimal modification of EVCC 0.320.0 for a specific use case.
 
 All credit for EVCC belongs to the EVCC project and its contributors:
 

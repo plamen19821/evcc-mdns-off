@@ -9,7 +9,7 @@ on:
       evcc_version:
         description: "EVCC Version"
         required: true
-        default: "0.319.1"
+        default: "0.320.0"
 
 env:
   REGISTRY: ghcr.io
