@@ -5,7 +5,7 @@ RUN apk update && apk add --no-cache git make curl bash \
 
 ENV PATH="/root/.vite-plus/bin:/root/.local/share/vite-plus/bin:${PATH}"
 
-ARG EVCC_VERSION=0.320.0
+ARG EVCC_VERSION=0.322.0
 
 WORKDIR /build
 
