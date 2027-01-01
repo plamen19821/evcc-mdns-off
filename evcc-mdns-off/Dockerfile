@@ -15,7 +15,7 @@ RUN npm ci
 RUN make ui
 
 
-FROM --platform=$BUILDPLATFORM golang:1.27.0-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine AS builder
 
 RUN apk update && apk add --no-cache git make patch tzdata ca-certificates \
     && update-ca-certificates
